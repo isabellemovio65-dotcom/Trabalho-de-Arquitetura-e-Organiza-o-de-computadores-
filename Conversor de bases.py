@@ -1,3 +1,15 @@
+def para_base(n: int, base: int) -> str:
+    # Divisões sucessivas pela base de destino
+    simbolos = "0123456789ABCDEF"
+    if n == 0:
+        return "0"
+    partes = []
+    while n > 0:
+        partes.append(simbolos[n % base])
+        n //= base
+    return "".join(reversed(partes))
+
+
 def converter_binario(binario_str: str) -> dict[str, str]:
     s = binario_str.strip()
     if not s:
@@ -9,7 +21,10 @@ def converter_binario(binario_str: str) -> dict[str, str]:
     if not digitos or not all(ch in "01" for ch in digitos):
         raise ValueError("Informe um número binário válido (apenas 0 e 1).")
 
-    valor_abs = int(digitos, 2)
+    # Binário -> decimal pela soma das potências de 2
+    valor_abs = 0
+    for ch in digitos:
+        valor_abs = valor_abs * 2 + (1 if ch == "1" else 0)
     sinal = "-" if negativo else ""
 
     # Base 4 por divisões sucessivas
@@ -26,8 +41,8 @@ def converter_binario(binario_str: str) -> dict[str, str]:
     return {
         "binario": f"{sinal}{digitos}",
         "decimal": f"{sinal}{valor_abs}",
-        "hexadecimal": f"{sinal}{hex(valor_abs)[2:].upper()}",
-        "base_8": f"{sinal}{oct(valor_abs)[2:]}",
+        "hexadecimal": f"{sinal}{para_base(valor_abs, 16)}",
+        "base_8": f"{sinal}{para_base(valor_abs, 8)}",
         "base_4": f"{sinal}{base4_abs}",
     }
 
